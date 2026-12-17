@@ -13,7 +13,7 @@ WHERE "AccountID" = 'ACC#0438'
 
 SELECT *
 FROM "MyList"
-WHERE "ProfileID" = 'ACC#0438'
+WHERE "ProfileID" = 'PROF#0438';
 
 SELECT *
 FROM "accounts"
