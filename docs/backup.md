@@ -52,3 +52,16 @@ Po przeskanowaniu widać, że mamy 1000 rekordów tak jak być powinno, natomias
 ### Wniosek
 
 W projekcie wykonano pełne kopie zapasowe pięciu tabel DynamoDB za pomocą AWS Backup. Wszystkie kopie uzyskały status `Available`, a ich rozmiary były widoczne w konsoli. Poprawność procesu dodatkowo potwierdzono poprzez test odtworzenia 1000 rekordów z tabeli `accounts`.
+
+
+### Point-in-Time Recovery (PITR)
+
+Dla tabeli `accounts` potwierdzono aktywność funkcji Point-in-Time Recovery (PITR).
+
+W konsoli AWS widoczne były następujące informacje:
+- Status: `On`
+- Okres odzyskiwania: 35 dni
+- Najwcześniejszy punkt odzyskiwania: 11 grudnia 2026 r.
+- Najnowszy punkt odzyskiwania: 17 grudnia 2026 r.
+
+PITR zapewnia ciągłą ochronę danych i możliwość przywrócenia tabeli do wybranego momentu z dostępnego okresu odzyskiwania.
