@@ -17,11 +17,13 @@ for table in accounts profiles Sessions PlaybackEvents MyList; do
 done
 ```
 
-Kopie zostały utworzone, jednak w konsoli DynamoDB były oznaczone jako typ `USER`, a ich widoczny rozmiar wynosił 0 bytes. Nie uznano ich więc za końcowe, potwierdzone rozwiązanie pełnego backupu.
+Kopie zostały utworzone i otrzymały status `Available`. W konsoli DynamoDB były oznaczone jako typ `USER`, a ich widoczny rozmiar wynosił `0 bytes`. Ze względu na brak widocznego rozmiaru zdecydowano się wykonać dodatkowe kopie za pomocą usługi AWS Backup.
 
 ### Poprawione rozwiązanie – AWS Backup
 
-W celu uzyskania kopii zarządzanych przez AWS Backup utworzono kopie zapasowe tabel za pomocą funkcji **Create on-demand backup** w AWS Backup.
+W celu utworzenia kopii zarządzanych przez AWS Backup wykorzystano funkcję **Create on-demand backup** w konsoli AWS Backup.
+
+Podczas pierwszej próby wystąpił błąd związany z niewystarczającymi uprawnieniami roli IAM. Po ponowieniu operacji tworzenie kopii zakończyło się powodzeniem.
 
 ### Wynik
 
@@ -35,4 +37,18 @@ Wszystkie pięć kopii zakończyło się statusem `Available` i zostało oznaczo
 | PlaybackEvents | Available | 696 KB |
 | MyList | Available | 264,8 KB |
 
-**Wniosek:** początkowe podejście zastąpiono kopiami utworzonymi przez AWS Backup, których status i rozmiar potwierdzono w konsoli AWS.
+### Test przywracania kopii
+
+W celu sprawdzenia poprawności backupu wykonano test przywracania tabeli `accounts` do nowej tabeli `accounts-restore-test-awsbackup`.
+
+Wyniki testu:
+- Status przywracania: `Completed`
+- Liczba odzyskanych rekordów: 1000
+- Liczba przeskanowanych rekordów: 1000
+- Efektywność skanowania: 100%
+
+Po przeskanowaniu widać, że mamy 1000 rekordów tak jak być powinno, natomiast aws wyświetla 0 items i 0 bytes rozmiar. ("DynamoDB updates the following information approximately every six hours."). Test potwierdził, że kopia wykonana za pomocą AWS Backup umożliwia prawidłowe odtworzenie danych.
+
+### Wniosek
+
+W projekcie wykonano pełne kopie zapasowe pięciu tabel DynamoDB za pomocą AWS Backup. Wszystkie kopie uzyskały status `Available`, a ich rozmiary były widoczne w konsoli. Poprawność procesu dodatkowo potwierdzono poprzez test odtworzenia 1000 rekordów z tabeli `accounts`.
