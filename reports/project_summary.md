@@ -111,7 +111,3 @@ W ramach projektu utworzono nierelacyjną bazę danych Disney w Amazon DynamoDB,
 Wykonano kopie zapasowe, skonfigurowano PITR, a dane wyeksportowano do Amazon S3. Następnie udostępniono je w Amazon Athena i przeprowadzono analizy z wykorzystaniem języka SQL.
 
 Projekt pozwolił na praktyczne wykorzystanie usług AWS do przechowywania, zabezpieczania i analizowania danych pochodzących z nierelacyjnej bazy danych.
-
----
-
-**Uwaga:** Raport opisuje wykonane dotychczas prace. Status realizacji poszczególnych wymagań należy potwierdzić na podstawie dokumentacji i wyników testów.
